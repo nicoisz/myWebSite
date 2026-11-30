@@ -2,30 +2,22 @@ import { useRef, useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Text } from '@react-three/drei'
 import * as THREE from 'three'
+import { useLanguage } from '../../i18n/LanguageContext'
 
 const SHOWCASE_Z = -25
 
-const PROJECTS = [
+const PROJECT_LAYOUT = [
   {
-    title: 'Digital Platform',
-    subtitle: 'Full-stack web app\nReal-time data & analytics',
-    stack: 'React  ·  Node.js  ·  PostgreSQL',
     color: '#00d4ff',
     pos: [-3.0, 0.3, 0],
     rot: [0, 0.38, 0],
   },
   {
-    title: 'Mobile Experience',
-    subtitle: 'Cross-platform application\n10k+ active users',
-    stack: 'Flutter  ·  Firebase  ·  GraphQL',
     color: '#8b5cf6',
     pos: [0, 0.9, -0.5],
     rot: [0, 0, 0],
   },
   {
-    title: 'E-Commerce System',
-    subtitle: 'Scalable marketplace\nPayment integration & CMS',
-    stack: 'Next.js  ·  Stripe  ·  AWS',
     color: '#00ffcc',
     pos: [3.0, 0.3, 0],
     rot: [0, -0.38, 0],
@@ -154,10 +146,12 @@ function HoloPanel({ title, subtitle, stack, color, pos, rot }) {
 }
 
 export default function ProjectsShowcase() {
+  const { t } = useLanguage()
+
   return (
     <group position={[0, 0, SHOWCASE_Z]}>
-      {PROJECTS.map((p, i) => (
-        <HoloPanel key={i} {...p} />
+      {PROJECT_LAYOUT.map((layout, i) => (
+        <HoloPanel key={i} {...layout} {...t.projects.items[i]} />
       ))}
     </group>
   )

@@ -1,16 +1,20 @@
 import { useState, useEffect } from 'react'
+import { useLanguage } from '../../i18n/LanguageContext'
 import './Navigation.css'
 
-const SECTIONS = [
-  { id: 'hero', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'tech', label: 'Tech' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'contact', label: 'Contact' },
-]
+const SECTION_IDS = ['hero', 'about', 'tech', 'projects', 'contact']
 
 export default function Navigation() {
   const [active, setActive] = useState('hero')
+  const { t } = useLanguage()
+
+  const labels = {
+    hero: t.nav.home,
+    about: t.nav.about,
+    tech: t.nav.tech,
+    projects: t.nav.projects,
+    contact: t.nav.contact,
+  }
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -22,7 +26,7 @@ export default function Navigation() {
       { threshold: 0.4 }
     )
 
-    SECTIONS.forEach(({ id }) => {
+    SECTION_IDS.forEach((id) => {
       const el = document.getElementById(id)
       if (el) observer.observe(el)
     })
@@ -40,13 +44,13 @@ export default function Navigation() {
       <nav className="nav">
         <button className="nav-logo" onClick={() => scrollTo('hero')}>NS</button>
         <ul className="nav-links">
-          {SECTIONS.map(({ id, label }) => (
+          {SECTION_IDS.map((id) => (
             <li key={id}>
               <button
                 className={`nav-link${active === id ? ' active' : ''}`}
                 onClick={() => scrollTo(id)}
               >
-                {label}
+                {labels[id]}
               </button>
             </li>
           ))}
@@ -54,12 +58,12 @@ export default function Navigation() {
       </nav>
 
       <ul className="nav-dots">
-        {SECTIONS.map(({ id }) => (
+        {SECTION_IDS.map((id) => (
           <li key={id}>
             <button
               className={`nav-dot-btn${active === id ? ' active' : ''}`}
               onClick={() => scrollTo(id)}
-              aria-label={id}
+              aria-label={labels[id]}
             />
           </li>
         ))}

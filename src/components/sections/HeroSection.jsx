@@ -1,6 +1,11 @@
+import { useLanguage } from '../../i18n/LanguageContext'
+import { LANGUAGES } from '../../i18n/translations'
+import Flag from '../ui/Flag'
 import './sections.css'
 
 export default function HeroSection() {
+  const { lang, setLang, t } = useLanguage()
+
   const scrollToContact = () => {
     const el = document.getElementById('contact')
     if (el) el.scrollIntoView({ behavior: 'smooth' })
@@ -9,19 +14,36 @@ export default function HeroSection() {
   return (
     <section className="section" id="hero">
       <div className="section-inner" style={{ textAlign: 'center' }}>
-        <p className="hero-eyebrow">Front End &amp; Mobile Developer</p>
+        <p className="hero-eyebrow">{t.hero.eyebrow}</p>
 
         <h1 className="hero-title">
           Nico Silva
           <span>Zuniga</span>
         </h1>
 
-        <p className="hero-subtitle">
-          Building immersive digital experiences from Canada
-        </p>
+        <div className="hero-language clickable">
+          <span className="hero-language-label">{t.hero.speak}</span>
+          <div className="hero-language-flags">
+            {LANGUAGES.map(({ code, name }) => (
+              <button
+                key={code}
+                type="button"
+                className={`lang-btn${lang === code ? ' active' : ''}`}
+                onClick={() => setLang(code)}
+                aria-label={name}
+                aria-pressed={lang === code}
+                title={name}
+              >
+                <Flag code={code} />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <p className="hero-subtitle">{t.hero.subtitle}</p>
 
         <button className="hero-cta clickable" onClick={scrollToContact}>
-          <span>Say Hello</span>
+          <span>{t.hero.cta}</span>
           <span style={{ fontSize: '1rem' }}>→</span>
         </button>
 
@@ -49,7 +71,7 @@ export default function HeroSection() {
 
       <div className="scroll-hint">
         <div className="scroll-hint-line" />
-        <span>Scroll</span>
+        <span>{t.hero.scroll}</span>
       </div>
     </section>
   )

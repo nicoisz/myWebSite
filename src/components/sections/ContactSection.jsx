@@ -1,10 +1,12 @@
 import { useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
+import { useLanguage } from '../../i18n/LanguageContext'
 import './sections.css'
 
 export default function ContactSection() {
   const form = useRef()
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
+  const { t } = useLanguage()
 
   const sendEmail = (e) => {
     e.preventDefault()
@@ -28,14 +30,11 @@ export default function ContactSection() {
         <div className="contact-layout">
           {/* Left */}
           <div>
-            <p className="section-label">Contact</p>
+            <p className="section-label">{t.contact.label}</p>
             <h2 className="contact-heading">
-              Enter<br />the portal
+              {t.contact.heading[0]}<br />{t.contact.heading[1]}
             </h2>
-            <p className="contact-sub">
-              The sphere ahead is a gateway. Step through it —
-              let's build something extraordinary together.
-            </p>
+            <p className="contact-sub">{t.contact.sub}</p>
 
             <div className="contact-items">
               <a
@@ -46,7 +45,7 @@ export default function ContactSection() {
                 <span>nicolasignacio.sz@gmail.com</span>
               </a>
               <a
-                href="https://api.whatsapp.com/send/?phone=17809959077&text=Hey!+I+would+like+to+work+together"
+                href={`https://api.whatsapp.com/send/?phone=17809959077&text=${encodeURIComponent(t.contact.whatsapp)}`}
                 target="_blank"
                 rel="noreferrer"
                 className="contact-item clickable"
@@ -69,31 +68,31 @@ export default function ContactSection() {
           {/* Right: form */}
           <form className="contact-form" ref={form} onSubmit={sendEmail}>
             <div className="form-group">
-              <label className="form-label">Name</label>
+              <label className="form-label">{t.contact.name}</label>
               <input
                 className="form-input clickable"
                 type="text"
                 name="name"
-                placeholder="Your name"
+                placeholder={t.contact.namePlaceholder}
                 required
               />
             </div>
             <div className="form-group">
-              <label className="form-label">Email</label>
+              <label className="form-label">{t.contact.email}</label>
               <input
                 className="form-input clickable"
                 type="email"
                 name="email"
-                placeholder="your@email.com"
+                placeholder={t.contact.emailPlaceholder}
                 required
               />
             </div>
             <div className="form-group">
-              <label className="form-label">Project</label>
+              <label className="form-label">{t.contact.project}</label>
               <textarea
                 className="form-textarea clickable"
                 name="project"
-                placeholder="Tell me about your project..."
+                placeholder={t.contact.projectPlaceholder}
                 required
               />
             </div>
@@ -102,17 +101,21 @@ export default function ContactSection() {
               className="form-submit clickable"
               disabled={status === 'sending'}
             >
-              {status === 'sending' ? 'Transmitting…' : status === 'sent' ? '✓ Message sent' : 'Send message →'}
+              {status === 'sending'
+                ? t.contact.sending
+                : status === 'sent'
+                  ? t.contact.sent
+                  : t.contact.submit}
             </button>
             {status === 'error' && (
               <p style={{ color: '#ff6b6b', fontSize: '0.8rem', textAlign: 'center' }}>
-                Transmission failed. Try again or email directly.
+                {t.contact.error}
               </p>
             )}
           </form>
         </div>
 
-        <p className="portal-hint">↑ The portal awaits above</p>
+        <p className="portal-hint">{t.contact.hint}</p>
       </div>
     </section>
   )

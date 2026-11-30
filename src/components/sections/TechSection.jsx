@@ -1,21 +1,21 @@
+import { useLanguage } from '../../i18n/LanguageContext'
 import './sections.css'
 
 export default function TechSection() {
+  const { t } = useLanguage()
+
   return (
     <section className="section" id="tech">
       <div className="section-inner">
-        <p className="section-label">Technology ecosystem</p>
+        <p className="section-label">{t.tech.label}</p>
         <h2 className="section-heading">
-          The galaxy<br />I navigate
+          {t.tech.heading[0]}<br />{t.tech.heading[1]}
         </h2>
-        <p className="section-desc">
-          Every node in the field represents a technology I build with.
-          Hover over any node to explore.
-        </p>
+        <p className="section-desc">{t.tech.desc}</p>
 
         <div className="tech-hint">
           <div className="tech-hint-dot" />
-          <span>Hover nodes to interact</span>
+          <span>{t.tech.hint}</span>
         </div>
       </div>
     </section>
